@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Epic Games – Responsive Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'epic-bg':     '#1c1c1c',
+            'epic-bg2':    '#1a1a1a',
+            'epic-bg3':    '#1e1e1e',
+            'epic-border': '#2a2a2a',
+            'epic-muted':  '#9a9a9a',
+            'epic-blue':   '#0078f2',
+            'epic-purple': '#a855f7',
+          },
+          height: { 'nav': '42px' },
+          maxWidth: { 'epic': '1440px' },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Hamburger animation */
+    .ham span { transition: all 0.3s ease; }
+    .ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: #fff; }
+    .ham.open span:nth-child(2) { opacity: 0; }
+    .ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: #fff; }
+  </style>
+</head>
+<body class="bg-epic-bg text-white font-sans">
+
+  <nav class="w-full h-nav bg-epic-bg border-b border-epic-border flex items-center sticky top-0 z-50">
+    <div class="w-full max-w-epic mx-auto pl-5 pr-0 h-full flex items-center">
+
+      <!-- LOGO -->
+      <a href="#" aria-label="Epic Games" class="flex-shrink-0 flex items-center mr-1">
+        <img src="images/image 2.png" alt="Epic Games Logo" class="w-7 h-7 object-contain"/>
+      </a>
+
+      <!-- NAV LINKS -->
+      <div class="hidden md:flex items-center h-full">
+
+        <a href="#"
+           class="relative flex items-center h-full px-[14px] text-[10px] font-bold tracking-[.09em] uppercase text-epic-muted hover:text-white transition-colors duration-150">
+          Store
+        </a>
+
+        <a href="#"
+           class="relative flex items-center h-full px-[14px] text-[10px] font-bold tracking-[.09em] uppercase text-epic-muted hover:text-white transition-colors duration-150">
+          FAQ
+        </a>
+
+        <a href="#"
+           class="relative flex items-center h-full px-[14px] text-[10px] font-bold tracking-[.09em] uppercase text-epic-muted hover:text-white transition-colors duration-150">
+          Help
+        </a>
+
+        <!-- Unreal Engine — no highlight, same as other links -->
+        <a href="#"
+           class="relative flex items-center h-full px-[14px] text-[10px] font-bold tracking-[.09em] uppercase text-epic-muted hover:text-white transition-colors duration-150 lg:flex hidden">
+          Unreal Engine
+        </a>
+
+      </div>
+
+      <!-- SPACER -->
+      <div class="flex-1"></div>
+
+      <!-- RIGHT SIDE (desktop) -->
+      <div class="hidden md:flex items-center gap-0">
+
+        <!-- Globe / Language -->
+        <a href="#" aria-label="Language"
+           class="flex items-center justify-center w-8 h-8 rounded hover:bg-epic-border transition-colors duration-150">
+          <img src="images/Vector (4).png" alt="Language / Globe"
+               class="w-[18px] h-[18px] object-contain" style="filter: brightness(0.6);"/>
+        </a>
+
+        <!-- Sign In -->
+        <a href="#"
+           class="flex items-center gap-[6px] h-8 px-3 text-[10px] font-bold tracking-[.07em] uppercase text-epic-muted hover:text-white hover:bg-epic-border rounded transition-colors duration-150">
+          <img src="images/Frame.png" alt="Sign In User Icon"
+               class="w-[14px] h-[14px] object-contain" style="filter: brightness(0.6);"/>
+          Sign In
+        </a>
+
+        <!-- Download -->
+        <a href="#" class="flex items-center h-[42px] overflow-hidden">
+          <img src="images/Group 5.png" alt="Download" class="h-[42px] object-contain"/>
+        </a>
+
+      </div>
+
+      <!-- HAMBURGER (mobile only) -->
+      <button id="hamburger"
+              class="ham md:hidden flex flex-col gap-[5px] p-1.5 rounded bg-transparent border-none cursor-pointer ml-1"
+              aria-label="Toggle Menu" aria-expanded="false">
+        <span class="block w-5 h-0.5 bg-epic-muted rounded"></span>
+        <span class="block w-5 h-0.5 bg-epic-muted rounded"></span>
+        <span class="block w-5 h-0.5 bg-epic-muted rounded"></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu"
+       class="hidden flex-col bg-epic-bg2 border-b border-epic-border md:hidden"
+       aria-hidden="true">
+
+    <div class="px-4 py-2.5 border-b border-[#222]">
+      <div class="flex items-center gap-2 bg-epic-bg3 border border-[#333] rounded px-2.5 h-9">
+        <img src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="Search"
+             class="w-3.5 h-3.5 object-contain flex-shrink-0" style="filter:brightness(.45);"/>
+        <input type="text" placeholder="Search Store"
+               class="bg-transparent border-none outline-none text-white text-[13px] w-full placeholder-[#666]"/>
+      </div>
+    </div>
+
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">Store</a>
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">FAQ</a>
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">Help</a>
+
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">
+      <img src="https://cdn-icons-png.flaticon.com/512/888/888879.png" alt=""
+           class="w-4 h-4 object-contain" style="filter:brightness(.55);"/>
+      Unreal Engine
+    </a>
+
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">
+      <img src="https://cdn-icons-png.flaticon.com/512/61/61027.png" alt="Language"
+           class="w-4 h-4 object-contain" style="filter:brightness(.55);"/>
+      Language
+    </a>
+
+    <a href="#" class="flex items-center gap-3 px-5 py-3 text-[10px] font-bold tracking-[.08em] uppercase text-[#888] border-b border-[#222] hover:text-white hover:bg-[#242424] transition-colors">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png" alt="User"
+           class="w-4 h-4 object-contain" style="filter:brightness(.55);"/>
+      Sign In
+    </a>
+
+    <!-- Download btn mobile -->
+    <a href="#"
+       class="mx-4 my-3 flex justify-center items-center gap-2 py-2.5 bg-epic-blue hover:bg-blue-700 text-white text-[10px] font-extrabold tracking-[.09em] uppercase rounded transition-colors">
+      <img src="https://cdn-icons-png.flaticon.com/512/724/724933.png" alt="Download"
+           class="w-3.5 h-3.5 object-contain" style="filter:brightness(10);"/>
+      Download
+    </a>
+
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const opening = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !opening);
+      mobileMenu.classList.toggle('flex', opening);
+      hamburger.classList.toggle('open', opening);
+      hamburger.setAttribute('aria-expanded', opening);
+      mobileMenu.setAttribute('aria-hidden', !opening);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+  </script>
+
+</body>
+</html>
